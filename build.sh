@@ -30,7 +30,7 @@ else
 fi
 
 #setting up localversion
-echo -e "CONFIG_LOCALVERSION_AUTO=n\nCONFIG_LOCALVERSION=\"-nh@ravindu644-${BUILD_KERNEL_VERSION}\"\n" > "${RDIR}/arch/arm64/configs/version.config"
+echo -e "CONFIG_LOCALVERSION_AUTO=n\nCONFIG_LOCALVERSION=\"-gaming-ksu-${BUILD_KERNEL_VERSION}\"\n" > "${RDIR}/arch/arm64/configs/version.config"
 
 #OEM variabls
 export ARCH=arm64
@@ -75,7 +75,7 @@ CLANG_TRIPLE=aarch64-linux-gnu- \
 
 #building function
 build_ksu(){
-    make ${BUILD_OPTIONS} "${KERNEL_DEFCONFIG}" common.config ksu.config version.config nethunter.config
+    make ${BUILD_OPTIONS} "${KERNEL_DEFCONFIG}" common.config ksu.config version.config nethunter.config gaming.config
 
     if [ ! "$MAKE_MENUCONFIG" = "0" ]; then
         make ${BUILD_OPTIONS} menuconfig || true
