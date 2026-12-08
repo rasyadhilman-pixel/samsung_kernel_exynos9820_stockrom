@@ -14,14 +14,14 @@ set -e
 rm -rf ${RDIR}/build/*
 
 # Compiling process
-for device in beyond0 beyond1 beyond2 beyondx; do
+for device in beyond2; do
 	./build.sh $device
 done
 
 # Module building
 cd ${MODULE_DIR} && \
 	rm -rf *.zip && \
-	zip -r -9 "../../../build/NH-Kernel-Exy9820-OneUI4.1-${BUILD_KERNEL_VERSION}-$(date +%Y%m%d).zip" . && \
+	zip -r -9 "../../../build/Gaming-KSU-Exy9820-OneUI4.1-${BUILD_KERNEL_VERSION}-$(date +%Y%m%d).zip" . && \
 	cd $RDIR && \
 	echo "Done !"
 
@@ -83,6 +83,6 @@ build_chroot(){
 
 }
 
-if [ ! -z $BUILD_CHROOT ]; then
-	build_chroot
-fi
+# if [ ! -z $BUILD_CHROOT ]; then
+#   build_chroot
+# fi
